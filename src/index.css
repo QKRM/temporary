@@ -1,0 +1,101 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: "Plus Jakarta Sans", "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-primary: #88B04B;
+  --color-primary-dark: #74993F;
+  --color-primary-light: #A4C56F;
+  --color-surface: #F5F5DC;
+  --color-surface-dark: #2A2C22;
+  --color-background-alt: #F8FAFC;
+  --color-accent-amber: #FBBF24;
+  --color-dark-slate: #1F2937;
+  --color-on-surface: #333333;
+}
+
+:root {
+  --hero-bg-color: rgba(245, 245, 220, 0.82);
+}
+
+html.dark {
+  --hero-bg-color: rgba(26, 28, 22, 0.88);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #F8FAFC;
+  color: #333333;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+html.dark body {
+  background-color: #121318;
+  color: #CBD5E1;
+}
+
+html.dark #hero {
+  background-color: rgba(26, 28, 22, 0.88) !important;
+}
+
+/* Base Headings Readability in Dark Mode */
+html.dark h1,
+html.dark h2,
+html.dark h3,
+html.dark h4,
+html.dark h5,
+html.dark h6 {
+  color: #F8FAFC !important;
+}
+
+/* Custom dark overrides for card details and text */
+html.dark .bg-surface {
+  background-color: #20221A !important;
+  border-color: #3A3D30 !important;
+}
+
+/* Target tailwind escape sequences for text-[#2A2C22] in dark mode */
+html.dark .text-gray-900, 
+html.dark .text-gray-800, 
+html.dark .text-\[\#2A2C22\],
+html.dark .text-\[rgb\(42\2c 44\2c 34\)\] {
+  color: #F1F5F9 !important;
+}
+
+html.dark .text-gray-750,
+html.dark .text-gray-700, 
+html.dark .text-gray-650,
+html.dark .text-gray-600 {
+  color: #E2E8F0 !important;
+}
+
+html.dark .text-gray-500,
+html.dark .text-gray-400 {
+  color: #A0AEC0 !important;
+}
+
+html.dark .bg-background-alt {
+  background-color: #18191E !important;
+}
+
+html.dark .border-gray-100, 
+html.dark .border-gray-200, 
+html.dark .border-\[\#E3E3C7\],
+html.dark .border-outline-variant {
+  border-color: #2D3039 !important;
+}
+
+::selection {
+  background-color: #88B04B;
+  color: white;
+}
+
